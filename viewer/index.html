@@ -7,7 +7,18 @@
 <title>INTERVENE · Sample viewer</title>
 <link rel="stylesheet" href="viewer.css">
 <script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed");</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
 <style>
+/* site palette (matches the project page) */
+:root{--bg:#fffdf8;--surface:#fffdf8;--surface-2:#f3eee4;--ink:#17202e;--ink-2:#3e4757;--muted:#6f7480;
+  --line:#e2dacb;--line-2:#d3c9b6;--accent:#17202e;--accent-ink:#fffdf8;
+  --font:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1b212b;--surface:#1b212b;--surface-2:#222a36;--ink:#ece6da;--ink-2:#c9c3b7;
+  --muted:#958f84;--line:#2c3441;--line-2:#3a4352;--accent:#ece6da;--accent-ink:#12161d}}
+html:not(.embed) body{background:#f6f2ea}
+@media (prefers-color-scheme:dark){html:not(.embed) body{background:#12161d}}
+.taskhead h1,.card-head h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
+.card{box-shadow:none}
 .embed .brand,.embed .intro,.embed .footer{display:none}
 .embed .topbar-inner{min-height:52px}
 .embed .tabs{margin-left:0}
