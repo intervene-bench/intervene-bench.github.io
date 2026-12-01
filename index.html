@@ -13,31 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="static/site.css">
+<link rel="stylesheet" href="static/site.css?v=2">
 </head>
 <body>
 
 <header class="hero">
   <div class="container hero-grid">
     <div class="hero-text">
-      <div class="eyebrow">A benchmark of completed urban projects</div>
       <h1 class="wordmark"><span>I</span>ntervene</h1>
-      <p class="headline">Can AI tell why a place changed, and design an intervention for the same goal?</p>
-      <p class="lede">INTERVENE tests both abilities on completed urban projects, using aligned before-and-after views and documented planning objectives.</p>
-      <p class="statline">811 samples · 651 completed projects · 55 countries</p>
+      <p class="headline">Can AI tell why a place changed, and design for the same goal?</p>
+      <p class="lede">A benchmark that links real changes on the ground to the planning objectives behind them.</p>
+      <p class="statline"><b>811</b> samples <span>·</span> <b>651</b> completed projects <span>·</span> <b>55</b>&nbsp;countries</p>
       <div class="links">
-        <a class="btn primary" href="#example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Explore an example</a>
-        <a class="btn" href="#samples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Sample viewer</a>
+        <a class="btn primary" href="#example">Try the example <span aria-hidden="true">↓</span></a>
+        <a class="btn secondary" href="#results">See results <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="links small-links" aria-label="Resources">
-        <span class="btn soon" title="Coming soon">Paper <span class="tag">Soon</span></span>
-        <span class="btn soon" title="Coming soon">arXiv <span class="tag">Soon</span></span>
-        <span class="btn soon" title="Coming soon">Code <span class="tag">Soon</span></span>
-        <span class="btn soon" title="Coming soon">Data <span class="tag">Soon</span></span>
+      <div class="byline" aria-label="Authors and affiliation">
+        <ul class="names">
+          <li><a href="https://khanhluong34.github.io/" target="_blank" rel="noopener">Luong Tran</a></li>
+          <li>Hosam Elgendy</li>
+          <li>Utkarsh Mall</li>
+        </ul>
+        <p class="affil"><a href="https://mbzuai.ac.ae" target="_blank" rel="noopener">Mohamed bin Zayed University of Artificial Intelligence</a></p>
       </div>
     </div>
 
     <div class="ba-card">
+      <div class="ba-header">
+        <p class="place" id="ba-place" aria-live="polite">São Paulo, Brazil</p>
+        <span class="small">Drag to compare</span>
+      </div>
       <div class="ba" id="ba">
         <img id="ba-after" class="after" src="static/hero/sp_after.webp" alt="The place after the project was built">
         <img id="ba-before" class="before" src="static/hero/sp_before.webp" alt="The same place before the project, aligned to the same viewpoint">
@@ -48,65 +53,43 @@
         <input id="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the aligned Before and the real After">
       </div>
       <div class="ba-meta">
-        <div class="where">
-          <span class="place" id="ba-place">São Paulo, Brazil</span>
-          <label class="switch"><input type="checkbox" id="ba-link"><span class="track" aria-hidden="true"></span>Show linked changes</label>
+        <ul class="ba-goal" id="ba-goal" aria-label="Documented objective"></ul>
+        <div class="ba-meta-actions">
+          <details class="hero-objectives">
+            <summary>More project objectives</summary>
+            <ul class="objs" id="ba-objs"></ul>
+          </details>
+          <label class="switch"><input type="checkbox" id="ba-link"><span class="track" aria-hidden="true"></span>Show all changes</label>
         </div>
-        <p class="objs-label">Documented objectives · hover or tap one to see the changes made for it</p>
-        <ul class="objs" id="ba-objs"></ul>
       </div>
       <div class="ba-picks" role="group" aria-label="Choose a project">
-        <button class="ba-pick" type="button" aria-pressed="true"><img src="static/hero/sp_thumb.webp" alt="São Paulo"></button>
-        <button class="ba-pick" type="button" aria-pressed="false"><img src="static/hero/gr_thumb.webp" alt="Grenoble" loading="lazy"></button>
-        <button class="ba-pick" type="button" aria-pressed="false"><img src="static/hero/bo_thumb.webp" alt="Bogotá" loading="lazy"></button>
-        <button class="ba-pick" type="button" aria-pressed="false"><img src="static/hero/hk_thumb.webp" alt="Hong Kong" loading="lazy"></button>
+        <button class="ba-pick" type="button" aria-pressed="true"><img src="static/hero/sp_thumb.webp" alt=""><span>São Paulo</span></button>
+        <button class="ba-pick" type="button" aria-pressed="false"><img src="static/hero/gr_thumb.webp" alt="" loading="lazy"><span>Grenoble</span></button>
+        <button class="ba-pick" type="button" aria-pressed="false"><img src="static/hero/bo_thumb.webp" alt="" loading="lazy"><span>Bogotá</span></button>
+        <button class="ba-pick" type="button" aria-pressed="false"><img src="static/hero/hk_thumb.webp" alt="" loading="lazy"><span>Hong Kong</span></button>
       </div>
     </div>
   </div>
 </header>
 
-<section class="people" aria-label="Authors">
-  <div class="container people-grid">
-    <div class="who">
-      <h4>Authors</h4>
-      <ul class="names">
-        <li><a href="https://khanhluong34.github.io/" target="_blank" rel="noopener">Luong Tran</a><sup>1</sup></li>
-        <li><span>Hosam Elgendy</span><sup>1</sup></li>
-        <li><span>Utkarsh Mall</span><sup>1</sup></li>
-      </ul>
-      <p class="affil"><sup>1</sup><a href="https://mbzuai.ac.ae" target="_blank" rel="noopener">Mohamed bin Zayed University of Artificial Intelligence</a></p>
-    </div>
-    <div class="tracks-glance" aria-label="Two tracks">
-      <div class="tg c-u1"><span class="pill">Track 1</span><div class="tg-n">3,097</div><div class="tg-l">questions · Understanding</div></div>
-      <div class="tg c-g1"><span class="pill">Track 2</span><div class="tg-n">2,263</div><div class="tg-l">tasks · Visualization</div></div>
-    </div>
-  </div>
-</section>
+<div class="toc">
+  <nav class="container" aria-label="On this page">
+    <a href="#example">Example</a>
+    <a href="#results">Results</a>
+    <a href="#method" aria-label="Dataset and evaluation"><span class="nav-desktop">Dataset &amp; evaluation</span><span class="nav-mobile" aria-hidden="true">Dataset</span></a>
+    <a href="#samples" aria-label="Sample viewer"><span class="nav-desktop">Sample viewer</span><span class="nav-mobile" aria-hidden="true">Samples</span></a>
+    <a href="#citation">Citation</a>
+  </nav>
+</div>
 
 <div class="container layout">
-  <aside class="toc" aria-label="Contents">
-    <h4>Contents</h4>
-    <nav>
-      <a href="#example">One sample, two tracks</a>
-      <a href="#results">Key results</a>
-      <a href="#method">Dataset &amp; evaluation</a>
-      <a href="#samples">More samples</a>
-      <a href="#abstract">Abstract</a>
-      <a href="#citation">Citation</a>
-    </nav>
-  </aside>
-
   <main class="content">
     <!-- ============ example ============ -->
     <section class="sec" id="example">
       <div class="sec-head">
-        <div class="eyebrow">One sample, two tracks</div>
-        <h2>One street redesign, asked two ways</h2>
-        <p class="prose">North Van Dorn Street in Alexandria, Virginia, was redesigned for four documented objectives. Each changed element in the photo is linked to the objective it serves. The same sample asks MLLMs why the place changed (Track 1) and asks image editors to show it built (Track 2). Both use the objective of safe cycling.</p>
-      </div>
-      <div class="ex-objs">
-        <p class="plabel">Documented objectives and the boxes linked to them</p>
-        <ul id="ex-objs"></ul>
+        <div class="eyebrow">Alexandria, Virginia</div>
+        <h2>One street redesign, two tracks</h2>
+        <p class="prose">See how a documented cycling objective becomes a question for multimodal models and an image-editing task.</p>
       </div>
       <div class="ex-tabs" id="ex-tracks" role="tablist" aria-label="Tracks">
         <button type="button" role="tab" data-track="t1" aria-selected="true"><span class="pill c-u1">Track 1</span>Understanding</button>
@@ -119,6 +102,10 @@
           <button type="button" role="tab" data-task="U3" aria-selected="false" class="c-u3"><b>U3</b> Planning</button>
         </div>
         <div id="t1-panel"></div>
+        <details class="ex-objs disclosure">
+          <summary>Project objectives and linked regions</summary>
+          <ul id="ex-objs"></ul>
+        </details>
       </div>
       <div class="ex-panel" id="t2-wrap" hidden>
         <div class="subtabs" id="t2-tasks" role="tablist" aria-label="Track 2 tasks">
@@ -129,85 +116,87 @@
       </div>
     </section>
 
-    <!-- ============ results ============ -->
     <section class="sec" id="results">
       <div class="sec-head">
-        <div class="eyebrow">Key results</div>
-        <h2>Models handle the form of an intervention far better than its purpose</h2>
+        <h2>Benchmark results</h2>
+        <p class="prose">Models recognize visible changes more reliably than their purpose, and most editors struggle to design from an objective alone.</p>
       </div>
-      <div class="headline-pair">
-        <div class="hcard dark">
-          <div class="k">Track 1 · Understanding</div>
-          <div class="n">54.7<small>% Exact</small></div>
-          <p>The best of 13 MLLMs (Claude Opus 5.5), averaged over the three understanding tasks. The weakest reaches 25.4%; random answers 3.3%.</p>
+
+      <div class="result-overview">
+        <div class="result-lead c-u1"><strong>54.7<span>%</span></strong><p><b>Best Track 1 Exact</b><br>Claude Opus 5.5, averaged over U1–U3.</p></div>
+        <div class="result-lead c-g2"><strong>7<span> of </span>9</strong><p><b>Editors below 25% on G2 Goal</b><br>Goal scores range from 6.3% to 23.8% for those editors.</p></div>
+      </div>
+
+      <div class="result-tabs" id="result-tabs" role="tablist" aria-label="Result tables">
+        <button type="button" role="tab" id="result-tab-t1" aria-selected="true" aria-controls="result-t1">Track 1 <span>Understanding</span></button>
+        <button type="button" role="tab" id="result-tab-t2" aria-selected="false" aria-controls="result-t2" tabindex="-1">Track 2 <span>Visualization</span></button>
+      </div>
+
+      <div id="result-t1" class="result-panel" role="tabpanel" aria-labelledby="result-tab-t1">
+        <p class="scroll-hint">Scroll the table to see all columns.</p>
+        <div class="tablewrap" role="region" aria-label="Track 1 results, horizontally scrollable" tabindex="0">
+          <table class="res wide" id="t1">
+            <caption>13 MLLMs on 3,097 questions <span>Scores in %</span></caption>
+          </table>
         </div>
-        <div class="hcard red">
-          <div class="k">Track 2 · Visualization</div>
-          <div class="n">7<small> of 9 editors</small></div>
-          <p>score below 25 on the G2 goal questions (6.3 to 23.8) when given only the planning objective.</p>
-        </div>
-      </div>
-
-      <figure class="chart-card">
-        <figcaption><h3>Same editors, same edit score: from an explicit instruction to the objective alone</h3>
-          <p>Track 2 edit score (%) of each editor on G1 Rendering and G2 Design. Hover or focus a line for its values.</p></figcaption>
-        <div class="slope-box" id="slope-box">
-          <svg id="slope" viewBox="0 0 720 400" role="img" aria-label="Slope chart of G1 and G2 edit scores for nine image editors and the reference"></svg>
-          <div class="tip" id="slope-tip" hidden></div>
-        </div>
-        <p class="chart-note"><span class="key keep"></span>keep their score: GPT Image 2.6 Sunburst, SenseNova-U1.5 <span class="key drop"></span>Qwen-Image 2.1 Turbo, 91.3 to 6.3 <span class="key ref"></span>reference: the real After</p>
-      </figure>
-
-      <div class="findings">
-        <div class="finding c-u1"><h4>Models find part of the answer, rarely all of it</h4><p>F1 is much higher than Exact for every model: 61.9 to 80.6 against 25.4 to 54.7.</p></div>
-        <div class="finding c-u2"><h4>A visible change is taken as a change for any goal</h4><p>In U2, every model tells changed from unchanged boxes well (change F1 86.6 to 97.8), yet gives every box its documented objective in only 17.9 to 47.2% of the questions.</p></div>
-        <div class="finding c-u3"><h4>Most models plan more than the project built</h4><p>In U3, recall is higher than precision by 4.5 to 30.9 points for twelve of thirteen models, for example 91.2 and 60.3 for Gemini 3.1 Flash-Lite.</p></div>
-        <div class="finding c-g2"><h4>Failing editors do nothing or change too much</h4><p>FLUX.2, Qwen-Image and Boogu-Image change a median 1.0 to 3.6% of the photo on G2. Lance, OmniGen2 and BAGEL change much of it without meeting the objective.</p></div>
-      </div>
-
-      <div class="tbl-head">
-        <div><div class="eyebrow">Track 1 · Understanding</div><h3>13 MLLMs on all 3,097 questions (%)</h3></div>
-        <button class="toggle" id="t1-more" type="button" aria-pressed="false">Show all columns</button>
-      </div>
-      <div class="tablewrap"><table class="res" id="t1"></table></div>
-      <p class="tbl-note"><b>Exact</b>: the whole answer is right; <b>F1</b>: partial credit per question; Track 1 averages the three tasks. U1 <b>None</b> is Exact on goals the project did not pursue; <b>Group</b>: all U1 questions of a sample correct. U2 <b>Change</b> is the F1 of changed vs. unchanged boxes. <b>Tokens</b>: mean output tokens per question; <b>Cost</b>: total API cost in USD (–: served locally). Click a column to sort.</p>
-
-      <div class="tbl-head">
-        <div><div class="eyebrow">Track 2 · Visualization</div><h3>9 image editors on all 2,263 tasks (%)</h3></div>
-        <button class="toggle" id="t2-more" type="button" aria-pressed="false">Show all columns</button>
-      </div>
-      <div class="tablewrap"><table class="res" id="t2"></table></div>
-      <p class="tbl-note"><b>Goal</b>, <b>Integrity</b>: share of checklist questions answered yes; <b>Edit</b>: their harmonic mean per task; <b>Success</b>: every question yes; <b>Area</b>: median % of the photo changed. Track 2 weighs G1 and G2 equally. <b>Identity</b> scores the unchanged Before and <b>Reference</b> the real After; both are for comparison only and not ranked. Official judge: DeepSeek V4.1 Flash.</p>
-
-      <div class="minis">
-        <div>
-          <div class="tbl-head"><div><div class="eyebrow">Human study</div><h3>Experts and MLLMs, 300 questions</h3></div></div>
-          <div class="tablewrap"><table class="res" id="th"></table></div>
-          <p class="tbl-note">Urban design and planning experts, 100 questions per task from 300 different projects. Models are the best, median and weakest of the thirteen on this subset.</p>
-        </div>
-        <div>
-          <div class="tbl-head"><div><div class="eyebrow">Input ablation</div><h3>Every input is needed</h3></div></div>
-          <div class="tablewrap"><table class="res" id="ta"></table></div>
-          <p class="tbl-note">Exact (%) of Claude Haiku 5.5 on all 3,097 questions when one part of the input is removed. B: Before, A: After, Brief: the setting and the goal. –: not applicable.</p>
+        <p class="tbl-note">Exact measures fully correct answers. F1 gives partial credit. Track 1 averages the scores of U1, U2 and U3. Select a column heading to sort.</p>
+        <details class="disclosure table-details">
+          <summary>Track 1 metric definitions</summary>
+          <p class="tbl-note"><b>None</b> is U1 Exact on goals the project did not pursue. <b>Group</b> counts samples where all U1 questions are correct. <b>Change</b> is U2 F1 for changed versus unchanged regions. U3 <b>Precision</b> and <b>Recall</b> use the required regions. <b>Tokens</b> is the mean output length per question. <b>Cost</b> is total API cost in USD, with “–” for locally served models.</p>
+        </details>
+        <div class="result-details">
+          <details class="disclosure">
+            <summary>Human study <span>300 questions</span></summary>
+            <p class="detail-intro">On the same 300 questions, Claude Opus 5.5 scored 51.3% Exact and urban design and planning experts scored 38.8%.</p>
+            <div class="tablewrap" role="region" aria-label="Human study results, horizontally scrollable" tabindex="0"><table class="res" id="th"><caption>Expert humans and MLLMs <span>Scores in %</span></caption></table></div>
+            <p class="tbl-note">100 questions per task, from 300 different projects. The models shown rank first, in the middle and last among the 13 on this subset.</p>
+          </details>
+          <details class="disclosure">
+            <summary>Input ablation <span>Claude Haiku 5.5</span></summary>
+            <div class="tablewrap" role="region" aria-label="Input ablation results, horizontally scrollable" tabindex="0"><table class="res" id="ta"><caption>Effect of removing images or the brief <span>Scores in %</span></caption></table></div>
+            <p class="tbl-note">B: Aligned Before. A: Real After. The brief provides context and, when applicable, the goal. “–” indicates a condition that does not apply.</p>
+          </details>
         </div>
       </div>
 
-      <div class="tbl-head"><div><div class="eyebrow">Qualitative results</div><h3>Six editors on tasks that most of them fail</h3></div></div>
-      <div class="qtabs" role="tablist" aria-label="Qualitative results">
-        <button role="tab" id="q-g1" aria-selected="true" aria-controls="qual" type="button">G1 Rendering</button>
-        <button role="tab" id="q-g2" aria-selected="false" aria-controls="qual" type="button">G2 Design</button>
+      <div id="result-t2" class="result-panel" role="tabpanel" aria-labelledby="result-tab-t2" hidden>
+        <p class="scroll-hint">Scroll the table to see all columns.</p>
+        <div class="tablewrap" role="region" aria-label="Track 2 results, horizontally scrollable" tabindex="0">
+          <table class="res wide" id="t2">
+            <caption>9 image editors on 2,263 tasks <span>Scores in %</span></caption>
+          </table>
+        </div>
+        <p class="tbl-note"><b>Identity</b> uses the unchanged Before. <b>Reference</b> uses the real After on G1 and removes changes for other objectives on G2. The two baseline rows stay separate from the sorted models.</p>
+        <details class="disclosure table-details">
+          <summary>Track 2 metric definitions</summary>
+          <p class="tbl-note"><b>Goal</b> and <b>Integrity</b> are the shares of “yes” verdicts on their respective checklist questions. <b>Edit</b> is their harmonic mean per task. <b>Success</b> requires a “yes” on every question. <b>Area</b> is the median percentage of the image changed. Track 2 weighs G1 and G2 equally. <b>Cost</b> is total API cost in USD. The official judge is DeepSeek V4.1 Flash.</p>
+        </details>
+        <div class="result-details">
+          <details class="disclosure">
+            <summary>Judge validation <span>3 judges</span></summary>
+            <div class="tablewrap" role="region" aria-label="Judge validation results, horizontally scrollable" tabindex="0"><table class="res" id="tj"><caption>The same images scored by three judges <span>Scores in %</span></caption></table></div>
+            <p class="tbl-note">This analysis uses the unedited real After on both tasks. Absolute scores vary across judges, while the large gap between the two editors persists.</p>
+          </details>
+          <details class="disclosure">
+            <summary>Qualitative results <span>G1 and G2</span></summary>
+            <div class="qtabs" role="tablist" aria-label="Qualitative results">
+              <button role="tab" id="q-g1" aria-selected="true" aria-controls="qual" type="button">G1 Rendering</button>
+              <button role="tab" id="q-g2" aria-selected="false" aria-controls="qual" type="button">G2 Design</button>
+            </div>
+            <figure class="figure" id="qual">
+              <div class="frame"><img id="qual-img" src="static/img/qual_g1.webp" loading="lazy" alt=""></div>
+              <figcaption id="qual-cap"></figcaption>
+            </figure>
+          </details>
+        </div>
       </div>
-      <figure class="figure" id="qual">
-        <div class="frame"><img id="qual-img" src="static/img/qual_g1.webp" loading="lazy" alt=""></div>
-        <figcaption id="qual-cap"></figcaption>
-      </figure>
     </section>
 
     <!-- ============ method ============ -->
     <section class="sec" id="method">
       <div class="sec-head">
-        <div class="eyebrow">Dataset &amp; evaluation</div>
-        <h2>How a sample is built and scored</h2>
+        <h2>Dataset &amp; evaluation</h2>
+        <p class="prose">Each sample pairs a completed project with its documented objectives. Human reviewers verify the images, labels and tasks.</p>
       </div>
       <ol class="steps">
         <li><span class="sn">1</span><h4>Collection</h4><p>An agent mines official project pages, or a human starts from a published Before/After pair and searches for its project. Each pair gets a record: problem, objectives, location.</p></li>
@@ -231,72 +220,49 @@
         <figure><img src="static/align/real_after.webp" alt="The real After photo of the renovated house" loading="lazy" data-zoom><figcaption><b>Real After</b> · the built outcome</figcaption></figure>
       </div>
 
-      <h3 class="sub">What the data covers</h3>
-      <div class="stats">
-        <div class="stat"><div class="k">Samples</div><div class="n">811</div><div class="l">from 651 projects in 331 cities</div></div>
-        <div class="stat"><div class="k">Objectives</div><div class="n">2,442</div><div class="l">documented by the projects, 3.0 per sample</div></div>
-        <div class="stat"><div class="k">Boxes</div><div class="n">5,147</div><div class="l">changed and unchanged elements</div></div>
-        <div class="stat"><div class="k">Checklist</div><div class="n">16,601</div><div class="l">yes/no questions for the Track 2 judge</div></div>
-      </div>
-      <figure class="figure">
-        <div class="frame"><img src="static/img/dataset_dist.webp" width="3200" height="676" loading="lazy" alt="Dataset overview: 811 samples by world region, scene type, and 2,442 objectives by domain."></div>
-        <figcaption><b>Overview of INTERVENE.</b> Samples by World Bank region and by scene type of the Before; the 2,442 objectives by the domain of their main purpose. Scene types and domains are labelled by an LLM for analysis only.</figcaption>
-      </figure>
+      <details class="disclosure method-details">
+        <summary>Dataset coverage <span>Regions, scene types and objective domains</span></summary>
+        <figure class="figure">
+          <div class="frame"><img src="static/img/dataset_dist.webp" width="3200" height="676" loading="lazy" alt="Dataset distribution by world region, scene type, and domain of the documented objectives."></div>
+          <figcaption>Scene types and objective domains were labelled by an LLM for analysis.</figcaption>
+        </figure>
+      </details>
 
-      <h3 class="sub">Five tasks</h3>
-      <div class="tasks three">
-        <article class="task c-u1"><span class="pill">U1</span><div class="count">903 questions</div><h4>Recognition</h4><p class="ask">Which changes serve a goal?</p><p>A visible change may not be made for the goal asked: a green roof built against flooding is not a change for food growing.</p></article>
-        <article class="task c-u2"><span class="pill">U2</span><div class="count">808 questions</div><h4>Attribution</h4><p class="ask">Why was a given change made?</p><p>Every change must be tied to the correct objective of the project, or to none.</p></article>
-        <article class="task c-u3"><span class="pill">U3</span><div class="count">1,386 questions</div><h4>Planning</h4><p class="ask">What did the project change for a goal?</p><p>Foreseen from the Before alone, before anything is built.</p></article>
-      </div>
-      <div class="tasks two">
-        <article class="task c-g1"><span class="pill">G1</span><div class="count">811 tasks</div><h4>Rendering</h4><p class="ask">How does an intervention look once built?</p><p>Given an explicit instruction, render it with plausible materials, scale and perspective while the rest of the scene stays the same.</p></article>
-        <article class="task c-g2"><span class="pill">G2</span><div class="count">1,452 tasks</div><h4>Design</h4><p class="ask">Which intervention achieves a goal?</p><p>Given only the documented problem and objective, choose an intervention that would achieve it. Many designs can be valid; the real After is one of them.</p></article>
-      </div>
+      <details class="disclosure">
+        <summary>Task definitions <span>U1–U3 and G1–G2</span></summary>
+        <dl class="task-list">
+          <div class="c-u1"><dt><span class="pill">U1</span> Recognition</dt><dd>Choose the regions that changed for a given goal using Before and After.</dd></div>
+          <div class="c-u2"><dt><span class="pill">U2</span> Attribution</dt><dd>Link each region to a documented objective, or identify it as unchanged or undocumented.</dd></div>
+          <div class="c-u3"><dt><span class="pill">U3</span> Planning</dt><dd>Identify the regions that need to change for a given goal using Before alone.</dd></div>
+          <div class="c-g1"><dt><span class="pill">G1</span> Rendering</dt><dd>Edit the Before following an explicit instruction, while preserving the rest of the scene.</dd></div>
+          <div class="c-g2"><dt><span class="pill">G2</span> Design</dt><dd>Choose and depict an intervention from the documented problem and goal. A checklist scores the edit, and several designs can meet the goal.</dd></div>
+        </dl>
+      </details>
 
-      <h3 class="sub">Scoring</h3>
-      <div class="scoring">
-        <div><h4>Track 1</h4><p><b>Exact</b>: the whole answer is right (every required box and nothing else, or every box tied to its objective). <b>F1</b> gives partial credit per question. The Track 1 score averages U1, U2 and U3.</p></div>
-        <div><h4>Track 2</h4><p>A judge model answers a yes/no checklist written from the project's documentation and verified by humans. <b>Goal</b> and <b>Integrity</b> are the shares of yes on the goal and keep-the-rest questions, <b>Edit</b> is their harmonic mean, and <b>Success</b> means every question is yes. Official judge: DeepSeek V4.1 Flash; two other judges keep the same large gaps.</p></div>
-      </div>
+      <details class="disclosure">
+        <summary>Benchmark limitations</summary>
+        <p class="detail-intro">Each sample shows a single viewpoint. The benchmark covers physical changes and documented objectives. Measuring the wider social, environmental and economic effects of a project is outside its scope.</p>
+      </details>
     </section>
 
-    <!-- ============ more samples ============ -->
     <section class="sec" id="samples">
-      <div class="sec-head">
-        <div class="eyebrow">More samples</div>
-        <h2>Browse real questions, edits and model answers</h2>
-        <p class="prose">Five samples per task. Track 1 samples show the key and the answers of the five best MLLMs; Track 2 samples show the edits of six editors with the official judge's checklist.</p>
+      <div class="sec-head sample-head">
+        <div>
+          <h2>Sample viewer</h2>
+          <p class="prose">Browse five examples per task, with model answers, image edits and the judge’s checklist.</p>
+        </div>
+        <a class="btn primary" href="viewer/">Open full viewer <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="viewer"><iframe src="viewer/?embed" title="INTERVENE sample viewer" loading="lazy"></iframe></div>
-      <div class="viewer-foot"><span>Use the left and right arrow keys inside the viewer to change the sample.</span><a href="viewer/" target="_blank" rel="noopener">Open the viewer in a full page</a></div>
-    </section>
-
-    <!-- ============ abstract ============ -->
-    <section class="sec" id="abstract">
-      <div class="sec-head">
-        <div class="eyebrow">Abstract</div>
-        <h2>INTERVENE: Benchmarking How Models Understand and Visualize Real-World Urban Interventions</h2>
-      </div>
-      <div class="prose">
-        <p>Cities are continually growing. To adapt to this growth and changing climate, experts keep redesigning them through urban interventions, such as planting trees to reduce urban heat. Planning these interventions is expensive, and recent advances in multimodal large language models (MLLMs) and generative image models offer the possibility of assisting planners in suggesting and visualizing them. However, it is unclear whether current models can reason about the relationship between high-level planning objectives and physical changes.</p>
-        <p>We introduce INTERVENE, a benchmark of 811 samples from 651 urban projects across 55 countries, collected using an agent-assisted pipeline with human verification. Each sample contains viewpoint-aligned before-and-after images, documented planning objectives, and annotations linking changes to their objectives. We evaluate two capabilities: <b>Understanding</b>, where MLLMs reason about why changes were made, and <b>Visualization</b>, where image editing models depict interventions from explicit instructions or high-level objectives.</p>
-        <p>The best of thirteen MLLMs reaches only 54.7% Exact, averaged over three understanding tasks, while seven of nine image editing models achieve the intended objective in at most 25% of cases with only the planning goal. These results show that current models handle the <em>form</em> of urban interventions far better than their <em>purpose</em>.</p>
-      </div>
-      <figure class="figure">
-        <div class="frame"><img src="static/img/teaser.webp" width="3200" height="765" loading="lazy" alt="Figure 1 of the paper: the Alexandria sample with Track 1 questions and Track 2 edits."></div>
-        <figcaption><b>Figure 1.</b> The example above, as it appears in the paper.</figcaption>
-      </figure>
-      <div class="cols">
-        <div><h4>Conclusion</h4><p>Both tracks point the same way: MLLMs see what changed in a place far better than why it was changed, and image editors execute explicit instructions but most rarely turn a stated purpose into a design.</p></div>
-        <div><h4>Limitations</h4><p>Each sample shows a single viewpoint, and the benchmark covers the physical changes and documented objectives, not yet the wider social, environmental and economic effects of a project.</p></div>
-      </div>
+      <details class="disclosure">
+        <summary>Preview samples on this page</summary>
+        <div class="viewer"><iframe src="viewer/?embed" title="INTERVENE sample viewer" loading="lazy"></iframe></div>
+        <p class="tbl-note">Use the left and right arrow keys inside the viewer to change the sample.</p>
+      </details>
     </section>
 
     <section class="sec" id="citation">
       <div class="sec-head">
-        <div class="eyebrow">Citation</div>
-        <h2>BibTeX</h2>
+        <h2>Citation</h2>
       </div>
       <div class="bib">
         <button type="button" id="copy">Copy</button>
@@ -320,7 +286,7 @@
 
 <div class="lb" id="lb" hidden><img alt=""></div>
 <script src="static/data.js"></script>
-<script src="static/main.js"></script>
-<script src="static/demo.js"></script>
+<script src="static/main.js?v=2"></script>
+<script src="static/demo.js?v=2"></script>
 </body>
 </html>

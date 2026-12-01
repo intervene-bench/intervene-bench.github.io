@@ -1,5 +1,4 @@
-/* Hero slider with linked changes, the Figure 1 example (Track 1 quiz + Track 2 judge view) and the
-   G1 -> G2 edit-score chart. Data: static/data.js (built by tools/build_assets.py) and the paper tables. */
+/* Hero comparison and the Figure 1 example. Data: static/data.js and Figure 1. */
 (function () {
   "use strict";
   var D = window.SITE_DATA, $ = function (id) { return document.getElementById(id); };
@@ -18,11 +17,18 @@
     $("ba-before").src = "static/hero/" + h.key + "_before.webp";
     $("ba-after").src = "static/hero/" + h.key + "_after.webp";
     $("ba-place").textContent = h.place;
-    $("ba-objs").innerHTML = h.objectives.map(function (o) {
-      var n = h.boxes.filter(function (b) { return b.serves === o.id; }).length;
-      return '<li><button type="button" class="obj-chip" data-obj="' + o.id + '" aria-pressed="' + (hero.focus === o.id) + '">' +
-        '<span class="obj-text">' + esc(o.text) + '</span><span class="obj-n">' + n + (n === 1 ? " change" : " changes") + "</span></button></li>";
-    }).join("");
+    var objectives = h.objectives.map(function (objective) {
+      return { objective: objective, count: h.boxes.filter(function (box) { return box.serves === objective.id; }).length };
+    }).sort(function (a, b) { return b.count - a.count; });
+    function objectiveChip(item, featured) {
+      var o = item.objective, n = item.count;
+      return '<li><button type="button" class="obj-chip" data-obj="' + o.id + '" aria-pressed="false">' +
+        '<span class="obj-text">' + (featured ? '<span class="goal-label">Documented objective</span>' : '') +
+        esc(o.text) + '</span><span class="obj-n">' + n + (n === 1 ? " change" : " changes") + "</span></button></li>";
+    }
+    $("ba-goal").innerHTML = objectiveChip(objectives[0], true);
+    $("ba-objs").innerHTML = objectives.slice(1).map(function (item) { return objectiveChip(item, false); }).join("");
+    $("ba-objs").parentElement.hidden = objectives.length < 2;
     $("ba-boxes").innerHTML = h.boxes.map(function (b) {
       return '<div class="hb" data-obj="' + b.serves + '" style="' + boxStyle(b.xyxy) + '"><span>' + esc(b.name) + "</span></div>";
     }).join("");
@@ -38,17 +44,19 @@
     document.querySelectorAll(".obj-chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.obj === hero.focus); });
   }
   range.addEventListener("input", function () { ba.style.setProperty("--pos", range.value + "%"); });
-  $("ba-link").addEventListener("change", function () { hero.show = this.checked; if (!hero.show) hero.focus = null; heroBoxes(); });
-  $("ba-objs").addEventListener("click", function (e) {
-    var c = e.target.closest(".obj-chip"); if (!c) return;
-    hero.focus = hero.focus === c.dataset.obj ? null : c.dataset.obj; heroBoxes();
+  $("ba-link").addEventListener("change", function () {
+    hero.show = this.checked;
+    hero.focus = null;
+    heroBoxes();
   });
-  $("ba-objs").addEventListener("mouseover", function (e) {
-    var c = e.target.closest(".obj-chip"); if (!c || hero.focus !== null) return;
-    $("ba-boxes").hidden = false;
-    $("ba-boxes").querySelectorAll(".hb").forEach(function (b) { b.classList.toggle("dim", b.dataset.obj !== c.dataset.obj); });
+  document.querySelector(".ba-meta").addEventListener("click", function (event) {
+    var chip = event.target.closest(".obj-chip");
+    if (!chip) return;
+    hero.focus = hero.focus === chip.dataset.obj ? null : chip.dataset.obj;
+    hero.show = false;
+    $("ba-link").checked = false;
+    heroBoxes();
   });
-  $("ba-objs").addEventListener("mouseleave", heroBoxes);
   document.querySelectorAll(".ba-pick").forEach(function (p, k) {
     p.addEventListener("click", function () { hero.i = k; hero.focus = null; range.value = 50; ba.style.setProperty("--pos", "50%"); heroRender(); });
   });
@@ -129,7 +137,13 @@
       }).join("") + "</ul></div>";
     }
     html += "</div></div>";
-    $("t1-panel").innerHTML = html;
+    var panel = $("t1-panel");
+    var focus = document.activeElement;
+    panel.innerHTML = html;
+    if (focus.id === "t1-check") $("t1-check").focus({ preventScroll: true });
+    ["data-num", "data-opt"].forEach(function (attribute) {
+      if (focus.hasAttribute(attribute)) panel.querySelector('[' + attribute + '="' + focus.getAttribute(attribute) + '"]').focus({ preventScroll: true });
+    });
   }
   $("t1-tasks").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-task]"); if (!b) return;
@@ -175,7 +189,10 @@
     html += '<div class="strip-head"><p class="plabel">All nine editors on this task · ' + npass + " of 9 answer yes to every question</p></div>";
     html += '<div class="strip">' + T.editors.map(function (e) { var p = passes(e);
       return '<button type="button" class="ed" data-ed="' + esc(e.name) + '" aria-pressed="' + (e.name === st.ed) + '"><img src="' + e.img + '" alt="" loading="lazy"><span class="ename">' + esc(e.name) + '</span><span class="emark ' + (p ? "ok" : "no") + '">' + (p ? "✓" : "✗") + "</span></button>"; }).join("") + "</div>";
-    $("t2-panel").innerHTML = html;
+    var panel = $("t2-panel");
+    var focusedEditor = panel.contains(document.activeElement) && document.activeElement.matches("button.ed");
+    panel.innerHTML = html;
+    if (focusedEditor) panel.querySelector('button.ed[aria-pressed="true"]').focus({ preventScroll: true });
   }
   $("t2-tasks").addEventListener("click", function (e) { var b = e.target.closest("button[data-g]"); if (b) { st.g = b.dataset.g; renderT2(); } });
   $("t2-panel").addEventListener("click", function (e) { var b = e.target.closest("button.ed"); if (b) { st.ed = b.dataset.ed; renderT2(); } });
@@ -191,49 +208,4 @@
       (bs.length ? "box " + bs.join(", ") : "no box in view") + "</span>" + (k === GOAL ? '<span class="tag-shared">goal used below</span>' : "") + "</li>";
   }).join("");
   renderT1(); renderT2();
-
-  /* ================= G1 -> G2 edit score chart ================= */
-  var EDIT = [["GPT Image 2.6 Sunburst", 94.1, 91.6], ["SenseNova-U1.5", 92.7, 86.2], ["FLUX.2 klein 4B", 88.7, 24.2],
-    ["Qwen-Image 2.1 Turbo", 91.3, 6.3], ["Boogu-Image 0.1 Edit Turbo", 90.1, 6.5], ["LongCat-Image-Edit", 78.0, 17.4],
-    ["Lance 3B", 71.9, 18.5], ["OmniGen2", 63.7, 15.5], ["BAGEL 7B MoT", 26.8, 11.6]];
-  var REF = ["Reference (real After)", 96.1, 94.2];
-  var HI = { "Qwen-Image 2.1 Turbo": "drop", "GPT Image 2.6 Sunburst": "keep", "SenseNova-U1.5": "keep" };
-  function drawChart() {
-    var svg = $("slope"), W = 720, H = 400, L = 64, R = 238, T = 28, B = 36;
-    var x0 = L, x1 = W - R, y = function (v) { return T + (100 - v) / 100 * (H - T - B); };
-    var g = "";
-    [0, 25, 50, 75, 100].forEach(function (v) {
-      g += '<line class="grid" x1="' + x0 + '" x2="' + x1 + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="tick" x="' + (x0 - 12) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + "</text>";
-    });
-    g += '<text class="axis" x="' + x0 + '" y="' + (H - 10) + '" text-anchor="middle">G1 Rendering</text><text class="axis" x="' + x1 + '" y="' + (H - 10) + '" text-anchor="middle">G2 Design</text>';
-    g += '<line class="spine" x1="' + x0 + '" x2="' + x0 + '" y1="' + y(100) + '" y2="' + y(0) + '"/><line class="spine" x1="' + x1 + '" x2="' + x1 + '" y1="' + y(100) + '" y2="' + y(0) + '"/>';
-    var rows = EDIT.concat([REF]);
-    var lab = rows.map(function (r) { return { r: r, y: y(r[2]) }; }).sort(function (a, b) { return a.y - b.y; });
-    for (var i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 15) lab[i].y = lab[i - 1].y + 15;
-    var over = lab[lab.length - 1].y - y(0) - 4; if (over > 0) lab.forEach(function (l) { l.y -= over; });
-    lab.forEach(function (l) {
-      var r = l.r, cls = r === REF ? "ref" : (HI[r[0]] || "base");
-      g += '<g class="ln ' + cls + '" data-name="' + esc(r[0]) + '" data-a="' + r[1] + '" data-b="' + r[2] + '" tabindex="0">' +
-        '<line class="hit" x1="' + x0 + '" y1="' + y(r[1]) + '" x2="' + x1 + '" y2="' + y(r[2]) + '"/>' +
-        '<line class="mark" x1="' + x0 + '" y1="' + y(r[1]) + '" x2="' + x1 + '" y2="' + y(r[2]) + '"/>' +
-        '<circle cx="' + x0 + '" cy="' + y(r[1]) + '" r="4.5"/><circle cx="' + x1 + '" cy="' + y(r[2]) + '" r="4.5"/>' +
-        '<text class="lab" x="' + (x1 + 12) + '" y="' + (l.y + 4) + '">' + esc(r[0].replace(" (real After)", "")) + " · " + r[2].toFixed(1) + "</text></g>";
-    });
-    svg.innerHTML = g;
-    var tip = $("slope-tip"), box = $("slope-box");
-    function show(el, ev) {
-      svg.classList.add("hover"); svg.querySelectorAll(".ln").forEach(function (l) { l.classList.toggle("on", l === el); });
-      tip.hidden = false; tip.innerHTML = "<b>" + esc(el.dataset.name) + "</b><br>G1 edit score " + el.dataset.a + " → G2 " + el.dataset.b +
-        '<br><span class="small">change ' + (el.dataset.b - el.dataset.a).toFixed(1) + " points</span>";
-      var r = box.getBoundingClientRect(), px = ev && ev.clientX ? ev.clientX - r.left : r.width / 2, py = ev && ev.clientY ? ev.clientY - r.top : 40;
-      tip.style.left = Math.min(Math.max(px + 14, 8), r.width - 220) + "px"; tip.style.top = Math.max(py - 70, 4) + "px";
-    }
-    function hide() { svg.classList.remove("hover"); svg.querySelectorAll(".ln").forEach(function (l) { l.classList.remove("on"); }); tip.hidden = true; }
-    svg.querySelectorAll(".ln").forEach(function (l) {
-      l.addEventListener("mousemove", function (e) { show(l, e); });
-      l.addEventListener("focus", function () { show(l); });
-      l.addEventListener("mouseleave", hide); l.addEventListener("blur", hide);
-    });
-  }
-  drawChart();
 })();
