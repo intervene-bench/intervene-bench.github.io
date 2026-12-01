@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INTERVENE Benchmark</title>
+<meta name="description" content="INTERVENE: Benchmarking How Models Understand and Visualize Real-World Urban Interventions. 811 samples from 651 completed urban projects in 55 countries.">
+<meta property="og:title" content="INTERVENE: Benchmarking How Models Understand and Visualize Real-World Urban Interventions">
+<meta property="og:description" content="811 real urban interventions in 55 countries. Current models handle the form of an intervention far better than its purpose.">
+<meta property="og:image" content="https://intervene-bench.github.io/static/img/teaser.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 1080px reading column; figures and tables break out to 1240px. Signature: the
+   yellow annotation box of the benchmark (solid = changed, dashed = unchanged) used as the marker. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --surface-2:#eef1f6; --ink:#111a2b; --ink-2:#3c4659; --muted:#677184;
+  --line:#dfe4ec; --accent:#1f56a8; --accent-soft:#e6edf8; --mark:#f2c230; --mark-ink:#111a2b;
+  --ok:#16793a; --bad:#b42318; --fig:#ffffff;
+  --display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --col:1080px; --wide:1240px; --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1118; --surface:#141b25; --surface-2:#1b2431; --ink:#e8ecf3; --ink-2:#c3cad7; --muted:#8c96a8;
+  --line:#26303e; --accent:#82aaeb; --accent-soft:#17243a; --mark:#f2c230; --mark-ink:#111a2b;
+  --ok:#5cc985; --bad:#f08379; --fig:#ffffff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0c1118; --surface:#141b25; --surface-2:#1b2431; --ink:#e8ecf3; --ink-2:#c3cad7; --muted:#8c96a8;
+  --line:#26303e; --accent:#82aaeb; --accent-soft:#17243a; --mark:#f2c230; --mark-ink:#111a2b;
+  --ok:#5cc985; --bad:#f08379; --fig:#ffffff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--col);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:var(--wide)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.005em;line-height:1.1}
+h3{font-size:1.3rem;font-weight:700;line-height:1.2}
+p{margin:0}
+.lede{max-width:68ch;color:var(--ink-2)}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* annotation-box marker */
+.box{display:inline-block;padding:0 .18em;border:3px solid var(--mark);border-radius:2px;line-height:1.05}
+.box.dashed{border-style:dashed}
+.chip{display:inline-grid;place-items:center;min-width:2.1em;height:1.6em;padding:0 .35em;background:var(--mark);color:var(--mark-ink);font:700 .85rem/1 var(--display);letter-spacing:.02em;border-radius:2px}
+
+/* hero */
+.hero{padding-block:clamp(40px,7vw,84px) 28px;text-align:center}
+.hero .name{font-size:clamp(3.4rem,11vw,7rem);font-weight:800;letter-spacing:.04em;line-height:.95}
+.hero .title{font-size:clamp(1.3rem,2.8vw,1.85rem);font-weight:600;line-height:1.25;max-width:30ch;margin:14px auto 0;color:var(--ink-2)}
+.authors{margin-top:26px;font-size:1.1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.authors a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.authors a:hover{border-color:var(--accent)}
+.authors sup{color:var(--muted);font-size:.7em;margin-left:1px}
+.affil{margin-top:6px;color:var(--muted);font-size:1rem}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 1rem/1 var(--body);text-decoration:none;border:1px solid var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.soon{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+.btn.soon:hover{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn .tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:3px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.thesis{margin:30px auto 0;font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.35;max-width:36ch}
+
+/* figures */
+.figure{margin:0}
+.figure .frame{background:var(--fig);border:1px solid var(--line);border-radius:var(--r);padding:clamp(8px,1.4vw,18px);overflow:hidden}
+.figure .frame img{width:100%;height:auto;cursor:zoom-in}
+.figure figcaption{margin-top:12px;font-size:.95rem;color:var(--muted);max-width:92ch}
+.figure figcaption b{color:var(--ink-2)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:44px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:52px;align-items:center}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;font:600 .98rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;padding:9px 12px;border-radius:6px}
+.nav a:hover{background:var(--surface-2)}
+.nav a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--mark)}
+
+section.block{padding-block:clamp(44px,6vw,72px) 0}
+.sec-head{display:grid;gap:10px;margin-bottom:26px}
+
+/* highlights */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:34px}
+.fact{background:var(--surface);padding:18px 18px 16px;min-width:0}
+.fact .n{font:700 clamp(1.8rem,3.6vw,2.4rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.fact .l{margin-top:6px;color:var(--muted);font-size:.95rem;line-height:1.35}
+.abstract{margin-top:30px;display:grid;gap:14px;max-width:72ch}
+.abstract p{color:var(--ink-2)}
+
+/* tasks */
+.tracks{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.track{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.track h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.track h3 small{font:400 .95rem var(--body);color:var(--muted)}
+.track > p{color:var(--ink-2);margin-top:6px;font-size:.98rem}
+.tasks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.tasks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.tasks .chip{margin-top:3px}
+.tasks b{font-family:var(--display);font-size:1.12rem;font-weight:700}
+.tasks p{grid-column:2;color:var(--ink-2);font-size:.97rem;line-height:1.5}
+.tasks .ask{font-style:italic;color:var(--ink)}
+.def{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:26px}
+.def p{color:var(--ink-2)}
+.def p b{color:var(--ink)}
+.figs{display:grid;gap:36px;margin-top:36px}
+
+/* samples */
+.viewer{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.viewer iframe{display:block;width:100%;height:min(86vh,1000px);border:0;background:var(--surface)}
+.viewer-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:10px;font-size:.92rem;color:var(--muted)}
+
+/* results */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0;display:grid;align-content:start;gap:6px}
+.tile .k{font:600 .8rem/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile .n{font:800 clamp(2.1rem,4vw,2.8rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.tile .n small{font-size:.5em;font-weight:700;margin-left:2px;color:var(--muted)}
+.tile p{font-size:.95rem;color:var(--ink-2);line-height:1.4}
+.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;margin-top:30px}
+.finding h3{font-size:1.18rem;margin-bottom:4px}
+.finding p{color:var(--ink-2);font-size:.98rem}
+.tablewrap{margin-top:16px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table.res{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.res th,table.res td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+table.res th:first-child,table.res td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+table.res thead th{font:600 .82rem/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);vertical-align:bottom}
+table.res thead tr.grp th{text-align:center;color:var(--ink);font-size:.9rem;border-bottom:0;padding-bottom:0}
+table.res thead tr.grp th span{display:block;border-bottom:2px solid var(--line);padding-bottom:6px}
+table.res thead th.sort{cursor:pointer;user-select:none}
+table.res thead th.sort:hover{color:var(--ink)}
+table.res thead th.sort[aria-sort]::after{content:"";display:inline-block;margin-left:4px;border:4px solid transparent;vertical-align:middle}
+table.res thead th.sort[aria-sort="descending"]::after{border-top-color:currentColor;margin-top:4px}
+table.res thead th.sort[aria-sort="ascending"]::after{border-bottom-color:currentColor;margin-bottom:4px}
+table.res td.sep,table.res th.sep{border-left:1px solid var(--line)}
+table.res tr.ref td{color:var(--muted);background:var(--surface-2)}
+table.res tr.ref td:first-child{background:var(--surface-2)}
+table.res tr:last-child td{border-bottom:0}
+table.res td.best{font-weight:700;color:var(--ink)}
+table.res td.best::before{content:"";display:inline-block;width:6px;height:6px;background:var(--mark);margin-right:5px;vertical-align:middle;border-radius:1px}
+.tbl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-top:44px}
+.tbl-note{font-size:.9rem;color:var(--muted);margin-top:10px;max-width:100ch}
+.toggle{font:600 .9rem var(--body);color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.toggle:hover{border-color:var(--muted)}
+.minis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}
+.minis h3{margin-top:30px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:44px 0 14px}
+.tabs button{font:600 .95rem var(--body);color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* conclusion + bibtex */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.cols p{color:var(--ink-2)}
+.bib{position:relative;margin-top:16px}
+.bib pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;font:400 .88rem/1.6 var(--mono);color:var(--ink)}
+.bib button{position:absolute;top:10px;right:10px;font:600 .85rem var(--body);background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+footer{margin-top:72px;border-top:1px solid var(--line);padding-block:26px 40px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,18,.88);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;border-radius:6px}
+
+@media (max-width:900px){
+  .facts,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tracks,.def,.findings,.minis,.cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:440px){
+  body{font-size:16px}
+  .facts,.tiles{grid-template-columns:minmax(0,1fr)}
+  .btn{height:40px;padding:0 14px}
+  .viewer iframe{height:80vh}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow">A benchmark of real urban projects</div>
+  <h1 class="name">INTERVENE</h1>
+  <p class="title">Benchmarking How Models Understand and Visualize Real-World Urban Interventions</p>
+  <div class="authors">
+    <a href="https://khanhluong34.github.io/" target="_blank" rel="noopener">Luong Tran<sup>1</sup></a>
+    <span>Hosam Elgendy<sup>1</sup></span>
+    <span>Utkarsh Mall<sup>1</sup></span>
+  </div>
+  <div class="affil"><sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence</div>
+  <nav class="links" aria-label="Resources">
+    <span class="btn soon" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper<span class="tag">Soon</span></span>
+    <span class="btn soon" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg>arXiv<span class="tag">Soon</span></span>
+    <span class="btn soon" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4"/></svg>Code<span class="tag">Soon</span></span>
+    <span class="btn soon" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>Data<span class="tag">Soon</span></span>
+    <a class="btn" href="#samples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Sample viewer</a>
+  </nav>
+  <p class="thesis">Current models handle the <span class="box">form</span> of an urban intervention far better than its <span class="box dashed">purpose</span>.</p>
+</header>
+
+<div class="wrap wide">
+  <figure class="figure">
+    <div class="frame"><img src="static/img/teaser.webp" width="3200" height="765" alt="An INTERVENE sample: a street redesign in Alexandria, Virginia, with Before and real After photos, numbered boxes, documented objectives, Track 1 questions with model answers, and Track 2 edits scored by a judge."></div>
+    <figcaption><b>Can MLLMs understand and visualize the interventions that achieve a planning goal?</b> (Left) An INTERVENE sample is a real intervention: here a street redesign, shown as built next to its Before from the same viewpoint, with the objectives its documentation states and the changes that serve them. (Center) Track 1 (Understanding) asks multimodal LLMs which changes serve which goal. (Right) Track 2 (Visualization) asks image editing models to edit the Before from an explicit instruction or from the objective alone; a judge scores each edit with yes/no questions verified by humans.</figcaption>
+  </figure>
+</div>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#benchmark">Benchmark</a>
+    <a href="#samples">Samples</a>
+    <a href="#results">Results</a>
+    <a href="#citation">Citation</a>
+  </div>
+</nav>
+
+<main>
+<section class="block wrap" id="overview">
+  <div class="sec-head">
+    <div class="eyebrow">Overview</div>
+    <h2>Why was this place changed, and what would the change look like?</h2>
+  </div>
+  <div class="abstract">
+    <p>Cities are continually growing. To adapt to this growth and to a changing climate, experts keep redesigning them through urban interventions, such as planting trees to reduce urban heat. Planning these interventions is expensive, and recent advances in multimodal large language models (MLLMs) and generative image models offer the possibility of assisting planners in suggesting and visualizing them. However, it is unclear whether current models can reason about the relationship between high-level planning objectives and physical changes.</p>
+    <p>We introduce <b>INTERVENE</b>, a benchmark of 811 samples from 651 urban projects across 55 countries, collected using an agent-assisted pipeline with human verification. Each sample contains viewpoint-aligned before-and-after images, documented planning objectives, and annotations linking changes to their objectives. We evaluate two capabilities: <b>Understanding</b>, where MLLMs reason about why changes were made, and <b>Visualization</b>, where image editing models depict interventions from explicit instructions or high-level objectives.</p>
+    <p>The best of thirteen MLLMs reaches only 54.7% Exact, averaged over three understanding tasks, while seven of nine image editing models achieve the intended objective in at most 25% of cases with only the planning goal. These results show that current models handle the <em>form</em> of urban interventions far better than their <em>purpose</em>.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="n">811</div><div class="l">samples from 651 completed projects</div></div>
+    <div class="fact"><div class="n">55</div><div class="l">countries, 331 cities</div></div>
+    <div class="fact"><div class="n">3,097</div><div class="l">Track 1 questions for 13 MLLMs</div></div>
+    <div class="fact"><div class="n">2,263</div><div class="l">Track 2 editing tasks for 9 image editors</div></div>
+  </div>
+</section>
+
+<section class="block" id="benchmark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The benchmark</div>
+      <h2>Real projects, their documented objectives, and the link between them</h2>
+    </div>
+    <div class="def">
+      <p>An <b>urban intervention</b> is a set of physical changes that a project deliberately makes to a place to serve its stated objectives. INTERVENE includes only completed interventions that are documented by the body responsible for the project (an agency, municipality, operator, non-profit program or the project's designer), stating both what was changed and why, with published photographs of the same place before and after.</p>
+      <p>Each sample takes three things from the project itself: its <b>built outcome</b> (the real After), its <b>objectives</b> as stated in its documentation, and the <b>link</b> between them, which change serves which objective. The Before is aligned to the viewpoint of the After, so the pair differs by the intervention and not by the camera. Changed elements carry <span class="box">solid</span> boxes and informative unchanged ones <span class="box dashed">dashed</span> boxes.</p>
+    </div>
+    <div class="tracks">
+      <article class="track">
+        <h3>Track 1 · Understanding <small>multimodal LLMs, 3,097 questions</small></h3>
+        <p>Asks <em>why</em> a place changed, not only <em>what</em> changed between the two photos.</p>
+        <ul class="tasks">
+          <li><span class="chip">U1</span><b>Recognition</b><p><span class="ask">Which changes serve a goal?</span> A project changes many things at once. A visible change may not be made for the goal asked: a green roof built against flooding is not a change for food growing.</p></li>
+          <li><span class="chip">U2</span><b>Attribution</b><p><span class="ask">Why was a given change made?</span> Every change must be tied to the correct objective of the project, or to none.</p></li>
+          <li><span class="chip">U3</span><b>Planning</b><p><span class="ask">What did the project change for a goal?</span> Foreseen from the Before alone, before anything is built.</p></li>
+        </ul>
+      </article>
+      <article class="track">
+        <h3>Track 2 · Visualization <small>image editors, 2,263 tasks</small></h3>
+        <p>Asks <em>how</em> a place looks after the intervention.</p>
+        <ul class="tasks">
+          <li><span class="chip">G1</span><b>Rendering</b><p><span class="ask">How does an intervention look once built?</span> Given an explicit instruction, render it with plausible materials, scale and perspective while the rest of the scene stays the same.</p></li>
+          <li><span class="chip">G2</span><b>Design</b><p><span class="ask">Which intervention achieves a goal?</span> Given only the documented problem and objective, choose an intervention that would achieve it and place it where it can work.</p></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <div class="wrap wide figs">
+    <figure class="figure">
+      <div class="frame"><img src="static/img/pipeline.webp" width="2800" height="1143" loading="lazy" alt="Construction pipeline in four stages: collection, viewpoint alignment, regions and labels, tasks. Agents and a rule-based program draft and check; a human accepts or returns each result."></div>
+      <figcaption><b>Construction of INTERVENE.</b> Two routes collect Before/After pairs with their official documentation; each pair is then aligned to one viewpoint, labelled, and turned into the tasks of both tracks. In every stage, agents and a rule-based program draft and check (top) and a human accepts the result or returns it (bottom); the loop repeats until the human accepts or the sample is dropped.</figcaption>
+    </figure>
+    <figure class="figure">
+      <div class="frame"><img src="static/img/dataset_dist.webp" width="3200" height="676" loading="lazy" alt="Dataset overview: 811 samples by world region, scene type, and 2,442 objectives by domain."></div>
+      <figcaption><b>Overview of INTERVENE.</b> The size of the data in both tracks; samples by World Bank region and by scene type of the Before; the 2,442 objectives by the domain of their main purpose. Scene types and domains are labelled by an LLM for analysis only.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="samples">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Sample viewer</div>
+      <h2>Browse real questions and edits</h2>
+      <p class="lede">Five samples per task. Track 1 samples show the key and the answers of the five best MLLMs; Track 2 samples show the edits of six editors with the official judge's checklist. Hover a box number to highlight it on both photos, and click an edit to compare it with the Before and the real After.</p>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <div class="viewer"><iframe src="viewer/?embed" title="INTERVENE sample viewer" loading="lazy"></iframe></div>
+    <div class="viewer-foot"><span>Use the left and right arrow keys inside the viewer to change the sample.</span><a href="viewer/" target="_blank" rel="noopener">Open the viewer in a full page</a></div>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Key results</div>
+      <h2>Models see what changed, but often not why</h2>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="k">Best MLLM</div><div class="n">54.7<small>%</small></div><p>Track 1 Exact of Claude Opus 5.5, the best of 13 MLLMs. The weakest reaches 25.4%; random answers 3.3%.</p></div>
+      <div class="tile"><div class="k">Expert humans</div><div class="n">38.8<small>%</small></div><p>Exact of urban design and planning experts on 300 questions, against 51.3% for the best model on the same subset.</p></div>
+      <div class="tile"><div class="k">Design from a goal</div><div class="n">7<small>of 9</small></div><p>Image editors that reach a G2 goal score of only 6.3 to 23.8, though eight of nine reach 63.7 to 94.1 G1 edit score.</p></div>
+      <div class="tile"><div class="k">Best editor</div><div class="n">67.7<small>%</small></div><p>Track 2 Success of GPT Image 2.6 Sunburst, 11.5 points below the real-project reference (79.3%).</p></div>
+    </div>
+
+    <div class="findings">
+      <div class="finding"><h3>Models find part of the answer, rarely all of it</h3><p>F1 is much higher than Exact for every model (61.9 to 80.6 against 25.4 to 54.7).</p></div>
+      <div class="finding"><h3>A visible change is taken as a change for any goal</h3><p>In U2, every model tells changed from unchanged boxes well (change F1 86.6 to 97.8), yet gives every box its documented objective in only 17.9 to 47.2% of the questions. When U1 names a goal the project did not pursue, twelve of thirteen models answer <code>none</code> in only 16.8 to 67.2% of these questions.</p></div>
+      <div class="finding"><h3>Most models plan more than the project built</h3><p>In U3, recall is higher than precision by 4.5 to 30.9 points for twelve of thirteen models, for example 91.2 recall and 60.3 precision for Gemini 3.1 Flash-Lite. Claude Opus 5.5 keeps the two within 1.7 points.</p></div>
+      <div class="finding"><h3>Editors execute instructions but rarely design</h3><p>Qwen-Image 2.1 Turbo, third on G1 (edit score 91.3), is last on G2 (6.3). Failing editors either leave the photo almost unchanged (median 1.0 to 3.6% of it changed) or change much of it without meeting the objective.</p></div>
+    </div>
+
+    <div class="tbl-head">
+      <div><div class="eyebrow">Track 1 · Understanding</div><h3>13 MLLMs on all 3,097 questions (%)</h3></div>
+      <button class="toggle" id="t1-more" type="button" aria-pressed="false">Show all columns</button>
+    </div>
+    <div class="tablewrap"><table class="res" id="t1"></table></div>
+    <p class="tbl-note"><b>Exact</b>: the whole answer is right; <b>F1</b>: partial credit per question; Track 1 averages the three tasks. U1 <b>None</b> is Exact on goals the project did not pursue; <b>Group</b>: all U1 questions of a sample correct. U2 <b>Change</b> is the F1 of changed vs. unchanged boxes. <b>Tokens</b>: mean output tokens per question; <b>Cost</b>: total API cost in USD (– : served locally). Click a column to sort.</p>
+
+    <div class="tbl-head">
+      <div><div class="eyebrow">Track 2 · Visualization</div><h3>9 image editors on all 2,263 tasks (%)</h3></div>
+      <button class="toggle" id="t2-more" type="button" aria-pressed="false">Show all columns</button>
+    </div>
+    <div class="tablewrap"><table class="res" id="t2"></table></div>
+    <p class="tbl-note"><b>Goal</b>, <b>Integrity</b>: share of checklist questions answered yes; <b>Edit</b>: their harmonic mean per task; <b>Success</b>: every question yes; <b>Area</b>: median % of the photo changed. Track 2 weighs G1 and G2 equally. <b>Identity</b> scores the unchanged Before and <b>Reference</b> the real After; both are for comparison only and not ranked. Official judge: DeepSeek V4.1 Flash.</p>
+
+    <div class="minis">
+      <div>
+        <h3>Expert humans and MLLMs, 300 questions</h3>
+        <div class="tablewrap"><table class="res" id="th"></table></div>
+        <p class="tbl-note">100 questions per task from 300 different projects. Models are the best, median and weakest of the thirteen on this subset.</p>
+      </div>
+      <div>
+        <h3>Every input is needed</h3>
+        <div class="tablewrap"><table class="res" id="ta"></table></div>
+        <p class="tbl-note">Exact (%) of Claude Haiku 5.5 on all 3,097 questions when one part of the input is removed. B: Before, A: After, Brief: the setting and the goal. –: not applicable.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Qualitative results">
+      <button role="tab" id="q-g1" aria-selected="true" aria-controls="qual" type="button">G1 Rendering</button>
+      <button role="tab" id="q-g2" aria-selected="false" aria-controls="qual" type="button">G2 Design</button>
+    </div>
+    <figure class="figure" id="qual">
+      <div class="frame"><img id="qual-img" src="static/img/qual_g1.webp" loading="lazy" alt="G1 Rendering on three tasks: the aligned Before and the edits of six image editors, each marked as success or with what failed."></div>
+      <figcaption id="qual-cap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block wrap" id="conclusion">
+  <div class="sec-head">
+    <div class="eyebrow">Conclusion</div>
+    <h2>Form is easier than purpose</h2>
+  </div>
+  <div class="cols">
+    <p>INTERVENE evaluates, on the same samples of completed urban interventions, whether models understand why a place was changed and whether they can visualize an intervention that serves a stated goal. Both tracks point the same way. MLLMs see what changed in a place far better than why it was changed, and image editors execute explicit instructions but most rarely turn a stated purpose into a design.</p>
+    <p>Each sample shows a single viewpoint, as projects rarely publish several views of the same place before and after construction, and the benchmark covers the physical changes and documented objectives rather than the wider social, environmental and economic effects of a project. Future work could scale the human-agent pipeline to build training data that brings planning knowledge into MLLMs and image editors, and extend the benchmark to multi-view and 3D representations of places.</p>
+  </div>
+</section>
+
+<section class="block wrap" id="citation">
+  <div class="sec-head">
+    <div class="eyebrow">Citation</div>
+    <h2>BibTeX</h2>
+  </div>
+  <div class="bib">
+    <button type="button" id="copy">Copy</button>
+<pre id="bibtex">@misc{tran2026intervene,
+  title  = {{INTERVENE}: Benchmarking How Models Understand and Visualize
+            Real-World Urban Interventions},
+  author = {Tran, Luong and Elgendy, Hosam and Mall, Utkarsh},
+  year   = {2026}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>INTERVENE · Mohamed bin Zayed University of Artificial Intelligence</span>
+    <span>Photos belong to the projects' publishers and are shown for research purposes.</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden><img alt=""></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- tables (numbers from the paper) ---------- */
+  var T1 = {
+    groups: [["", 1], ["U1 Recognition", 4, 2], ["U2 Attribution", 3, 2], ["U3 Planning", 4, 2], ["Track 1", 2, 2], ["", 2, 2]],
+    cols: [
+      { k: "Model" },
+      { k: "None", x: 1 }, { k: "Group", x: 1 }, { k: "Exact", s: 1 }, { k: "F1" },
+      { k: "Change", x: 1, s: 1 }, { k: "Exact" }, { k: "F1" },
+      { k: "Prec.", x: 1, s: 1 }, { k: "Rec.", x: 1 }, { k: "Exact" }, { k: "F1" },
+      { k: "Exact", s: 1, main: 1 }, { k: "F1" },
+      { k: "Tokens", x: 1, s: 1, nobest: 1 }, { k: "Cost ($)", x: 1, nobest: 1 }
+    ],
+    rows: [
+      ["Claude Opus 5.5", 82.4, 67.0, 71.2, 89.3, 97.8, 47.2, 78.9, 77.6, 79.3, 45.9, 73.6, 54.7, 80.6, 767, 38.35],
+      ["GPT-6.1 Sol", 61.8, 51.5, 61.2, 84.9, 96.8, 43.7, 77.2, 73.6, 84.1, 42.4, 74.0, 49.1, 78.7, 780, 39.73],
+      ["Muse Ember", 64.1, 42.7, 62.0, 84.7, 96.6, 41.0, 75.0, 70.7, 79.7, 40.0, 69.9, 47.7, 76.5, 4387, 7.46],
+      ["Claude Haiku 5.5", 67.2, 41.7, 58.4, 83.8, 95.8, 35.1, 71.8, 69.7, 75.4, 35.8, 67.3, 43.1, 74.3, 1426, 2.93],
+      ["Muse Glimmer 30B", 58.0, 42.7, 54.0, 81.1, 96.1, 35.9, 71.9, 71.4, 75.9, 37.3, 68.5, 42.4, 73.8, 2966, null],
+      ["Qwen3.8 27B", 65.6, 41.7, 54.8, 81.0, 91.7, 33.7, 68.0, 69.2, 77.8, 37.2, 68.2, 41.9, 72.4, 7559, null],
+      ["GPT-6 Luna", 35.9, 24.3, 50.5, 78.6, 94.4, 28.5, 68.0, 69.2, 80.4, 34.4, 69.0, 37.8, 71.9, 2111, 4.04],
+      ["GLM-5.3 Flash", 22.9, 13.6, 47.7, 76.2, 92.5, 25.4, 64.7, 66.1, 79.3, 32.3, 67.5, 35.1, 69.5, 993, 2.52],
+      ["Gemini 3.1 Flash-Lite", 43.5, 25.2, 43.9, 75.7, 92.0, 29.3, 69.3, 60.3, 91.2, 24.8, 68.4, 32.7, 71.1, 3009, 15.44],
+      ["Qwen3.5 9B", 18.3, 7.8, 44.4, 73.6, 91.2, 22.6, 62.9, 63.1, 80.5, 28.1, 65.9, 31.7, 67.5, 9611, null],
+      ["MiniMax M3.1 Flash", 34.4, 19.4, 43.7, 75.7, 92.8, 24.6, 63.8, 62.1, 83.7, 26.2, 66.5, 31.5, 68.7, 4627, 4.95],
+      ["Gemma 4 31B", 41.2, 16.5, 37.1, 72.4, 89.5, 18.9, 61.7, 60.9, 85.3, 25.5, 66.5, 27.2, 66.9, 2194, 2.95],
+      ["GLM-4.6V Flash", 16.8, 5.8, 31.2, 66.1, 86.6, 17.9, 58.4, 64.0, 69.4, 27.0, 61.1, 25.4, 61.9, 828, null]
+    ],
+    refs: [["Random", 28.2, 0.0, 5.8, 27.2, 67.1, 0.1, 13.2, 36.4, 25.9, 4.1, 23.1, 3.3, 21.2, null, null]],
+    sortBy: 12
+  };
+  var T2 = {
+    groups: [["", 1], ["G1 Rendering", 5, 2], ["G2 Design", 5, 2], ["Track 2", 2, 2], ["", 2, 2]],
+    cols: [
+      { k: "Model" },
+      { k: "Goal", s: 1 }, { k: "Integrity" }, { k: "Edit" }, { k: "Success" }, { k: "Area", x: 1, nobest: 1 },
+      { k: "Goal", s: 1 }, { k: "Integrity" }, { k: "Edit" }, { k: "Success" }, { k: "Area", x: 1, nobest: 1 },
+      { k: "Edit", s: 1, main: 1 }, { k: "Success" },
+      { k: "Params", x: 1, s: 1, nobest: 1, unit: "B" }, { k: "Cost ($)", x: 1, nobest: 1 }
+    ],
+    rows: [
+      ["GPT Image 2.6 Sunburst", 92.7, 97.7, 94.1, 66.6, 37.4, 95.7, 91.9, 91.6, 68.9, 36.4, 92.9, 67.7, null, 87.22],
+      ["SenseNova-U1.5", 91.0, 96.7, 92.7, 59.1, 27.4, 89.6, 90.9, 86.2, 62.5, 25.4, 89.4, 60.8, 17.5, null],
+      ["FLUX.2 klein 4B", 85.4, 96.5, 88.7, 46.2, 23.2, 23.8, 86.5, 24.2, 18.0, 3.6, 56.4, 32.1, 8.0, null],
+      ["Qwen-Image 2.1 Turbo", 87.8, 98.1, 91.3, 55.1, 18.0, 6.3, 84.2, 6.3, 4.8, 1.3, 48.8, 30.0, 16.2, null],
+      ["Boogu-Image 0.1 Edit Turbo", 86.7, 97.5, 90.1, 50.2, 19.6, 6.4, 84.6, 6.5, 4.5, 1.0, 48.3, 27.4, 19.1, null],
+      ["LongCat-Image-Edit", 71.1, 95.9, 78.0, 24.8, 17.1, 18.3, 81.9, 17.4, 10.5, 10.3, 47.7, 17.7, 14.6, null],
+      ["Lance 3B", 64.6, 91.9, 71.9, 14.1, 34.8, 21.4, 61.5, 18.5, 7.2, 42.0, 45.2, 10.6, 7.6, null],
+      ["OmniGen2", 62.4, 83.9, 63.7, 11.1, 47.9, 17.7, 72.1, 15.5, 7.2, 18.0, 39.6, 9.2, 7.8, null],
+      ["BAGEL 7B MoT", 27.0, 83.0, 26.8, 2.7, 10.0, 22.4, 42.2, 11.6, 2.5, 70.2, 19.2, 2.6, 14.7, null]
+    ],
+    refs: [
+      ["Identity", 2.8, 99.9, 3.9, 0.2, 0.0, 1.9, 84.0, 2.0, 1.2, 0.0, 2.9, 0.7, null, null],
+      ["Reference", 97.4, 96.4, 96.1, 77.9, 39.8, 96.3, 95.3, 94.2, 80.6, 26.4, 95.1, 79.3, null, null]
+    ],
+    sortBy: 11
+  };
+  var TH = {
+    groups: [["", 1], ["Exact", 4, 2], ["", 1, 2]],
+    cols: [{ k: "" }, { k: "U1", s: 1 }, { k: "U2" }, { k: "U3" }, { k: "Mean", main: 1 }, { k: "Mean F1", s: 1 }],
+    rows: [
+      ["Expert humans", 45.0, 34.0, 37.3, 38.8, 70.4],
+      ["Claude Opus 5.5", 69.0, 44.0, 41.0, 51.3, 77.7],
+      ["GPT-6 Luna", 49.0, 31.0, 32.0, 37.3, 71.6],
+      ["GLM-4.6V Flash", 28.0, 19.0, 26.0, 24.3, 60.5]
+    ],
+    refs: [["Random", 6.0, 0.0, 6.0, 4.0, 22.8]],
+    fixed: true
+  };
+  var TA = {
+    groups: [["", 1], ["Input", 3, 2], ["Exact", 3, 2]],
+    cols: [{ k: "Condition" }, { k: "B", s: 1, nobest: 1 }, { k: "A", nobest: 1 }, { k: "Brief", nobest: 1 }, { k: "U1", s: 1, nobest: 1 }, { k: "U2", nobest: 1 }, { k: "U3", nobest: 1 }],
+    rows: [
+      ["Full input", "✓", "✓", "✓", 58.4, 35.1, 35.8],
+      ["No photos", "", "", "✓", 12.5, 0.0, 2.2],
+      ["Before only", "✓", "", "✓", 19.8, 1.5, "–"],
+      ["After only", "", "✓", "✓", 36.9, 7.5, "–"],
+      ["No brief", "✓", "✓", "", 35.4, "–", 28.9]
+    ],
+    refs: [["Random", "", "", "", 5.8, 0.1, 4.1]],
+    fixed: true
+  };
+
+  function fmt(v, c) {
+    if (v === null || v === undefined) return "–";
+    if (typeof v === "string") return v;
+    if (c.k === "Tokens") return v.toLocaleString("en-US");
+    if (c.k === "Cost ($)") return v.toFixed(2);
+    if (c.unit) return v.toFixed(1) + c.unit;
+    return v.toFixed(1);
+  }
+  function mount(id, T, btnId) {
+    var el = $(id), state = { by: T.sortBy, dir: -1, more: false };
+    var best = T.cols.map(function (c, i) {
+      if (i === 0 || c.nobest) return null;
+      var vals = T.rows.map(function (r) { return r[i]; }).filter(function (v) { return typeof v === "number"; });
+      return vals.length ? Math.max.apply(null, vals) : null;
+    });
+    function vis(c) { return !c.x || state.more; }
+    var grpOf = [], gi = 0; T.groups.forEach(function (g, k) { for (var j = 0; j < g[1]; j++) grpOf[gi++] = k; });
+    function sepAt(i) {
+      if (!T.groups[grpOf[i]][2]) return false;
+      for (var j = i - 1; j >= 0 && grpOf[j] === grpOf[i]; j--) if (vis(T.cols[j])) return false;
+      return true;
+    }
+    function draw() {
+      var rows = T.rows.slice();
+      if (!T.fixed) rows.sort(function (a, b) {
+        var x = a[state.by], y = b[state.by];
+        if (state.by === 0) return state.dir * String(x).localeCompare(String(y));
+        if (x === null) return 1; if (y === null) return -1;
+        return state.dir * (x - y);
+      });
+      var h = '<thead><tr class="grp">', ci = 0;
+      T.groups.forEach(function (g) {
+        var span = 0; for (var j = 0; j < g[1]; j++) if (vis(T.cols[ci + j])) span++;
+        ci += g[1];
+        if (span) h += '<th colspan="' + span + '"' + (g[2] ? ' class="sep"' : "") + '>' + (g[0] ? "<span>" + g[0] + "</span>" : "") + "</th>";
+      });
+      h += "</tr><tr>";
+      T.cols.forEach(function (c, i) {
+        if (!vis(c)) return;
+        var cls = (sepAt(i) ? "sep " : "") + (T.fixed ? "" : "sort");
+        var aria = (!T.fixed && state.by === i) ? ' aria-sort="' + (state.dir < 0 ? "descending" : "ascending") + '"' : "";
+        h += '<th class="' + cls + '" data-i="' + i + '"' + aria + (T.fixed ? "" : ' tabindex="0" title="Sort by this column"') + ">" + c.k + "</th>";
+      });
+      h += "</tr></thead><tbody>";
+      function row(r, ref) {
+        var s = "<tr" + (ref ? ' class="ref"' : "") + ">";
+        T.cols.forEach(function (c, i) {
+          if (!vis(c)) return;
+          var isBest = !ref && best[i] !== null && r[i] === best[i];
+          var cls = (sepAt(i) ? "sep " : "") + (isBest ? "best" : "");
+          s += "<td" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + ">" + (i === 0 ? r[0] : fmt(r[i], c)) + "</td>";
+        });
+        return s + "</tr>";
+      }
+      rows.forEach(function (r) { h += row(r, false); });
+      (T.refs || []).forEach(function (r) { h += row(r, true); });
+      el.innerHTML = h + "</tbody>";
+    }
+    function sortOn(th) {
+      if (!th || T.fixed) return;
+      var i = +th.dataset.i;
+      if (state.by === i) state.dir = -state.dir; else { state.by = i; state.dir = i === 0 ? 1 : -1; }
+      draw();
+    }
+    el.addEventListener("click", function (e) { sortOn(e.target.closest("th[data-i]")); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sortOn(e.target.closest("th[data-i]")); } });
+    if (btnId) $(btnId).addEventListener("click", function () {
+      state.more = !state.more; this.setAttribute("aria-pressed", state.more);
+      this.textContent = state.more ? "Show main columns" : "Show all columns"; draw();
+    });
+    draw();
+  }
+  mount("t1", T1, "t1-more");
+  mount("t2", T2, "t2-more");
+  mount("th", TH);
+  mount("ta", TA);
+
+  /* ---------- qualitative tabs ---------- */
+  var Q = {
+    "q-g1": { src: "static/img/qual_g1.webp", w: 2400, h: 1311, alt: "G1 Rendering on three tasks: the aligned Before and the edits of six image editors, each marked as success or with what failed.",
+      cap: "<b>G1 Rendering on three tasks that at least five of the six editors shown fail.</b> Above each row, the instruction (shortened). Columns: the aligned Before, which every editor receives, and the edits of six of the nine editors. A check marks Success under the official judge; a cross marks a task with at least one checklist question answered no, followed by what failed. GPT Image 2.6 Sunburst passes all three tasks, while the other editors replace what the instruction keeps, place an element in the wrong spot or leave out a requested element." },
+    "q-g2": { src: "static/img/qual_g2.webp", w: 2400, h: 1610, alt: "G2 Design on three tasks: the aligned Before and the edits of six image editors given only the documented objective.",
+      cap: "<b>G2 Design on three tasks that at least five of the six editors shown fail.</b> Above each row, the documented objective. FLUX.2 klein 4B, Qwen-Image 2.1 Turbo, Boogu-Image 0.1 Edit Turbo and LongCat-Image-Edit leave the photo almost unchanged or add nothing that serves the objective. GPT Image 2.6 Sunburst designs an intervention for each objective; it alters an element that must stay in two tasks and passes the third, where it clears the waste and shores the walls." }
+  };
+  function setQ(id) {
+    var q = Q[id], im = $("qual-img");
+    document.querySelectorAll(".tabs [role=tab]").forEach(function (b) { b.setAttribute("aria-selected", b.id === id); });
+    im.src = q.src; im.width = q.w; im.height = q.h; im.alt = q.alt; $("qual-cap").innerHTML = q.cap;
+  }
+  document.querySelectorAll(".tabs [role=tab]").forEach(function (b) { b.addEventListener("click", function () { setQ(b.id); }); });
+  setQ("q-g1");
+
+  /* ---------- lightbox ---------- */
+  var lb = $("lb");
+  document.addEventListener("click", function (e) {
+    var im = e.target.closest(".figure .frame img");
+    if (im) { lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt; lb.hidden = false; return; }
+    if (e.target.closest("#lb")) lb.hidden = true;
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.hidden = true; });
+
+  /* ---------- bibtex copy ---------- */
+  $("copy").addEventListener("click", function () {
+    var btn = this, text = $("bibtex").textContent;
+    function done(ok) { btn.textContent = ok ? "Copied" : "Press Ctrl+C"; setTimeout(function () { btn.textContent = "Copy"; }, 1800); }
+    function select() { var r = document.createRange(); r.selectNodeContents($("bibtex")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, select);
+    else select();
+  });
+
+  /* ---------- active section in nav ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

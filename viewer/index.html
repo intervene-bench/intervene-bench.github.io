@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>INTERVENE · Sample viewer</title>
+<link rel="stylesheet" href="viewer.css">
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed");</script>
+<style>
+.embed .brand,.embed .intro,.embed .footer{display:none}
+.embed .topbar-inner{min-height:52px}
+.embed .tabs{margin-left:0}
+.intro a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-name">INTERVENE</span>
+      <span class="brand-sub">Sample viewer</span>
+    </div>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Tasks"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p>Real samples of the benchmark, five per task, with the key and the answers of the evaluated models.
+      <a href="../">Back to the project page</a></p>
+  </section>
+
+  <section id="taskhead" class="taskhead"></section>
+  <div id="samples" class="samples" role="tablist" aria-label="Samples"></div>
+  <article id="card" class="card"></article>
+</main>
+
+<footer class="wrap footer">
+  Track&nbsp;1 answers are taken from the released submissions of the five best MLLMs.
+  Track&nbsp;2 answers are those of the official judge.
+</footer>
+
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="data.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
