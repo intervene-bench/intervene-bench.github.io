@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="static/site.css?v=3">
+<link rel="stylesheet" href="static/site.css?v=4">
 </head>
 <body>
 
@@ -80,8 +80,8 @@
 
 <div class="toc">
   <nav class="container" aria-label="On this page">
-    <a href="#example">Example</a>
     <a href="#abstract">Abstract</a>
+    <a href="#example">Example</a>
     <a href="#results">Results</a>
     <a href="#method" aria-label="Dataset and evaluation"><span class="nav-desktop">Dataset &amp; evaluation</span><span class="nav-mobile" aria-hidden="true">Dataset</span></a>
     <a href="#samples" aria-label="Sample viewer"><span class="nav-desktop">Sample viewer</span><span class="nav-mobile" aria-hidden="true">Samples</span></a>
@@ -91,6 +91,20 @@
 
 <div class="container layout">
   <main class="content">
+<div class="intro-pair">
+    <!-- ============ abstract ============ -->
+    <section class="sec" id="abstract">
+      <div class="sec-head">
+        <div class="eyebrow">Overview</div>
+        <h2>Abstract</h2>
+      </div>
+      <div class="prose abstract">
+        <p>Cities are continually growing. To adapt to this growth and changing climate, experts keep redesigning them through urban interventions, such as planting trees to reduce urban heat. Planning these interventions is expensive, and recent advances in multimodal large language models (MLLMs) and generative image models offer the possibility of assisting planners in suggesting and visualizing them. However, it is unclear whether current models can reason about the relationship between high-level planning objectives and physical changes.</p>
+        <p>We introduce INTERVENE, a benchmark of 811 samples from 651 urban projects across 55 countries, collected using an agent-assisted pipeline with human verification. Each sample contains viewpoint-aligned before-and-after images, documented planning objectives, and annotations linking changes to their objectives. We evaluate two capabilities: <b>Understanding</b>, where MLLMs reason about why changes were made, and <b>Visualization</b>, where image editing models depict interventions from explicit instructions or high-level objectives.</p>
+        <p>The best of thirteen MLLMs reaches only 54.7% Exact, averaged over three understanding tasks, while seven of nine image editing models achieve the intended objective in at most 25% of cases with only the planning goal. These results show that current models handle the <em>form</em> of urban interventions far better than their <em>purpose</em>.</p>
+      </div>
+    </section>
+
     <!-- ============ example ============ -->
     <section class="sec" id="example">
       <div class="sec-head">
@@ -122,18 +136,7 @@
         <div id="t2-panel"></div>
       </div>
     </section>
-
-    <!-- ============ abstract ============ -->
-    <section class="sec" id="abstract">
-      <div class="sec-head">
-        <h2>Abstract</h2>
-      </div>
-      <div class="prose abstract">
-        <p>Cities are continually growing. To adapt to this growth and changing climate, experts keep redesigning them through urban interventions, such as planting trees to reduce urban heat. Planning these interventions is expensive, and recent advances in multimodal large language models (MLLMs) and generative image models offer the possibility of assisting planners in suggesting and visualizing them. However, it is unclear whether current models can reason about the relationship between high-level planning objectives and physical changes.</p>
-        <p>We introduce INTERVENE, a benchmark of 811 samples from 651 urban projects across 55 countries, collected using an agent-assisted pipeline with human verification. Each sample contains viewpoint-aligned before-and-after images, documented planning objectives, and annotations linking changes to their objectives. We evaluate two capabilities: <b>Understanding</b>, where MLLMs reason about why changes were made, and <b>Visualization</b>, where image editing models depict interventions from explicit instructions or high-level objectives.</p>
-        <p>The best of thirteen MLLMs reaches only 54.7% Exact, averaged over three understanding tasks, while seven of nine image editing models achieve the intended objective in at most 25% of cases with only the planning goal. These results show that current models handle the <em>form</em> of urban interventions far better than their <em>purpose</em>.</p>
-      </div>
-    </section>
+    </div>
 
     <section class="sec" id="results">
       <div class="sec-head">
