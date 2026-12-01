@@ -178,7 +178,7 @@
   /* ---------- lightbox ---------- */
   var lb = $("lb");
   document.addEventListener("click", function (e) {
-    var im = e.target.closest(".figure .frame img");
+    var im = e.target.closest(".figure .frame img, img[data-zoom]");
     if (im) { lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt; lb.hidden = false; return; }
     if (e.target.closest("#lb")) lb.hidden = true;
   });
@@ -193,20 +193,6 @@
     else select();
   });
 
-  /* ---------- hero before/after slider ---------- */
-  var ba = $("ba"), range = $("ba-range");
-  function setPos(v) { ba.style.setProperty("--pos", v + "%"); }
-  range.addEventListener("input", function () { setPos(range.value); });
-  var picks = Array.prototype.slice.call(document.querySelectorAll(".ba-pick"));
-  function pick(btn) {
-    picks.forEach(function (b) { b.setAttribute("aria-pressed", b === btn); });
-    $("ba-before").src = btn.dataset.before; $("ba-after").src = btn.dataset.after;
-    $("ba-place").textContent = btn.dataset.place; $("ba-kind").textContent = btn.dataset.kind;
-    $("ba-text").textContent = btn.dataset.text;
-    range.value = 50; setPos(50);
-  }
-  picks.forEach(function (b) { b.addEventListener("click", function () { pick(b); }); });
-
   /* ---------- active section in nav ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
   if ("IntersectionObserver" in window) {
@@ -214,7 +200,7 @@
       es.forEach(function (e) {
         if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
       });
-    }, { rootMargin: "-40% 0px -55% 0px" });
+    }, { rootMargin: "-30% 0px -65% 0px" });
     links.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
   }
 })();
