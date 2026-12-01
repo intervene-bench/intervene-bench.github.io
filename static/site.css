@@ -381,3 +381,14 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   .nb span{min-width:14px;height:14px;line-height:14px;padding:0 2px}
   .hb span{font-size:.6rem;padding:1px 4px}
 }
+
+/* resource buttons (Paper, arXiv, Code, Data) */
+.rlink-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rlink{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 8px;border-radius:7px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 .9rem/1.2 var(--sans);text-decoration:none}
+.rlink svg{width:14px;height:14px;flex:none}
+a.rlink:hover{border-color:var(--ink)}
+.rlink.soon{background:transparent;color:var(--muted);cursor:default}
+.rlink .tag{font:600 .58rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+/* abstract */
+.abstract{display:grid;gap:14px}
+.abstract b{color:var(--ink)}
